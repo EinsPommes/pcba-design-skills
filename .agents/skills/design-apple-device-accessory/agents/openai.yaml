@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple Device Accessory Design"
+  short_description: "Trace Apple accessory guideline requirements"
+  default_prompt: "Use $design-apple-device-accessory to build the applicable requirement set for this accessory from the current Apple guidelines."

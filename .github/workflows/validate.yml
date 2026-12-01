@@ -39,9 +39,9 @@ jobs:
           ./scripts/install-skills.sh claude-project --project "$RUNNER_TEMP/claude-one" schematic-humanizer
           ./scripts/install-skills.sh claude-project --project "$RUNNER_TEMP/claude-all" --all
           test "$(find "$RUNNER_TEMP/codex-one/.agents/skills" -name SKILL.md | wc -l)" -eq 1
-          test "$(find "$RUNNER_TEMP/codex-all/.agents/skills" -name SKILL.md | wc -l)" -eq 8
+          test "$(find "$RUNNER_TEMP/codex-all/.agents/skills" -name SKILL.md | wc -l)" -eq 10
           test "$(find "$RUNNER_TEMP/claude-one/.claude/skills" -name SKILL.md | wc -l)" -eq 1
-          test "$(find "$RUNNER_TEMP/claude-all/.claude/skills" -name SKILL.md | wc -l)" -eq 8
+          test "$(find "$RUNNER_TEMP/claude-all/.claude/skills" -name SKILL.md | wc -l)" -eq 10
 
       - name: Refuse collisions atomically
         run: |
@@ -87,9 +87,9 @@ jobs:
           ./scripts/install-skills.ps1 -Target claude-project -Skills schematic-humanizer -ProjectRoot $claudeOne
           ./scripts/install-skills.ps1 -Target claude-project -All -ProjectRoot $claudeAll
           if ((Get-ChildItem "$codexOne/.agents/skills" -Filter SKILL.md -Recurse).Count -ne 1) { throw "Codex one failed" }
-          if ((Get-ChildItem "$codexAll/.agents/skills" -Filter SKILL.md -Recurse).Count -ne 8) { throw "Codex all failed" }
+          if ((Get-ChildItem "$codexAll/.agents/skills" -Filter SKILL.md -Recurse).Count -ne 10) { throw "Codex all failed" }
           if ((Get-ChildItem "$claudeOne/.claude/skills" -Filter SKILL.md -Recurse).Count -ne 1) { throw "Claude one failed" }
-          if ((Get-ChildItem "$claudeAll/.claude/skills" -Filter SKILL.md -Recurse).Count -ne 8) { throw "Claude all failed" }
+          if ((Get-ChildItem "$claudeAll/.claude/skills" -Filter SKILL.md -Recurse).Count -ne 10) { throw "Claude all failed" }
 
       - name: Refuse collisions atomically
         shell: pwsh

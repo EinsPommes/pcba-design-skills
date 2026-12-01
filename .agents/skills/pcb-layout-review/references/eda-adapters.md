@@ -5,9 +5,13 @@ connectivity query, raw/classified DRC, layer/zone inspection, renderer,
 manufacturing export, protected artifacts, and known limitations.
 
 - **KiCad:** first-class text project/board plus `kicad-cli` and supported
-  native API/IPC. Pair board and project rules when snapshotting.
+  native API/IPC. Pair board and project rules when snapshotting. Rule
+  precedence, net-class semantics, router, and DRC caveats are in
+  [kicad-rules-and-router.md](kicad-rules-and-router.md).
 - **Altium:** use PCB project, rules, native DRC, layer stack, Draftsman/outputs,
   and automation. Do not modify binary PCB documents with a generic parser.
+  Rule priority, scopes, rooms, ECO, health check, and OutputJob evidence are in
+  [altium-adapter-notes.md](altium-adapter-notes.md).
 - **EasyEDA Standard/Pro:** use the matching editor/export and distinguish the
   editions. Capture rule, layer, and origin conventions.
 - **EAGLE/Fusion Electronics:** use legacy XML only when it is authoritative;

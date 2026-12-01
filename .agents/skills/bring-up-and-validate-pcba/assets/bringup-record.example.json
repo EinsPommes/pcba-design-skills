@@ -1,0 +1,53 @@
+{
+  "schema": "pcba-bringup-record-v1",
+  "release_manifest": {
+    "path": "release-manifest.json",
+    "sha256": "REPLACE_WITH_UPPERCASE_SHA256_OF_THE_MANIFEST"
+  },
+  "boards": ["SN-001"],
+  "hazardous_voltage_present": false,
+  "hazardous_voltage_authorization": [],
+  "checks": [
+    {
+      "id": "unpowered-3v3-to-gnd",
+      "phase": "unpowered",
+      "required": true,
+      "status": "NOT_RUN",
+      "measurement": {
+        "value": null,
+        "unit": "ohm",
+        "limit_min": null,
+        "limit_max": null,
+        "limit_source": "[TARGET] no-short minimum derived from the rail load and sibling boards",
+        "instrument": "",
+        "conditions": "board unpowered, all connectors open"
+      },
+      "evidence": []
+    },
+    {
+      "id": "first-power-3v3",
+      "phase": "first_power",
+      "required": true,
+      "status": "NOT_RUN",
+      "measurement": {
+        "value": null,
+        "unit": "V",
+        "limit_min": null,
+        "limit_max": null,
+        "limit_source": "[SPEC] regulator datasheet tolerance, circuit-review.md",
+        "instrument": "",
+        "conditions": "input current-limited, no load"
+      },
+      "evidence": []
+    }
+  ],
+  "tbd_measure_items": [
+    {
+      "id": "buck-switch-node-ringing",
+      "source": "layout-review.json",
+      "closed_by": null
+    }
+  ],
+  "findings": [],
+  "gate": "BLOCKED"
+}

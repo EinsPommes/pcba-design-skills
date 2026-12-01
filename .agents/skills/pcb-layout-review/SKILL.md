@@ -17,6 +17,19 @@ For modules, card sockets, daughtercards, or dense connector fanout, also read
 For a derivative board, also read
 [references/variant-porting.md](references/variant-porting.md).
 
+Read the engineering basis that matches the review topic:
+[return paths and grounding](references/return-paths-and-grounding.md),
+[stackup and signal integrity](references/stackup-and-signal-integrity.md),
+[power integrity and decoupling](references/power-integrity-and-decoupling.md),
+[EMC and system-level ESD](references/emc-esd-layout.md),
+[safety spacing and current capacity](references/safety-spacing-and-current.md),
+[switching regulator layout](references/switching-regulator-layout.md), and
+[interface layout notes](references/interface-layout-notes.md). Use
+`scripts/si_pi_estimates.py` for first-order critical-length, termination,
+target-impedance, anti-resonance, trace-width, I2C pull-up, and crystal-load
+numbers; record them as `[TARGET]`, never as proof. A hazardous-voltage barrier
+without circuit-stage `[SPEC]` clearance and creepage values is `BLOCKED`.
+
 ## Establish truth
 
 1. Read repository rules, native board/project sources, product brief,

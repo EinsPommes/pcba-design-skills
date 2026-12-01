@@ -1,0 +1,4 @@
+interface:
+  display_name: "PCBA Bring-Up and Validation"
+  short_description: "Record first power-up and board validation"
+  default_prompt: "Use $bring-up-and-validate-pcba to plan and record the bring-up and validation of these boards against their release."

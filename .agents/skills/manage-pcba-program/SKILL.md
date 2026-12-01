@@ -27,6 +27,8 @@ status.
 ## Route the work
 
 - Description or incomplete requirements: `$plan-electronic-product`.
+- Hardware accessory for Apple devices: `$design-apple-device-accessory` to
+  build the guideline requirement set before circuit and layout work.
 - BOM, MPN, stock, package, CAD, lifecycle, or substitution: `$qualify-pcba-sourcing`.
 - Electrical architecture, ratings, power, reset, timing, safe state, or circuit
   correctness: `$design-and-review-circuit`.
@@ -38,6 +40,10 @@ status.
   `$release-pcba-fabrication`.
 - Live JLCPCB quote, matching, preview, price, cart, or order:
   `$operate-jlcpcb-order`.
+- Delivered boards, first power-up, bench validation, or closing
+  `[TBD-MEASURE]` items: `$bring-up-and-validate-pcba`. Its record is bound to
+  one release manifest hash; apply its findings' implied changes with
+  `scripts/program_state.py invalidate`.
 
 Run the humanizer early when presentation blocks review, but never use its
 readability result as circuit approval. Require sourcing and circuit gates

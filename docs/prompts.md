@@ -78,3 +78,22 @@ Also request the optional physical stencil described in the manifest. Verify
 the paste side, frame type, outer size, thickness, and price; do not design a
 separate stencil outline just to set the ordered outer size.
 ```
+
+## Apple device accessory
+
+```text
+Use $design-apple-device-accessory with [guideline-release/path] for an
+accessory compatible with [devices]. Build the applicability matrix, write one
+row per applicable requirement with its section, level, owner stage, and
+verification reference, and list every dimensional-drawing and MFi dependency.
+```
+
+## Bring-up and validation
+
+```text
+Use $bring-up-and-validate-pcba with [release-manifest/path] for boards
+[serials]. Write the test plan first with sourced limits, plan a current-limited
+first power-up from the power budget, and wait for my go-ahead before each
+powered step. Record every measurement in bringup-record.json, close the
+TBD-MEASURE items, and classify each failure with its implied upstream change.
+```

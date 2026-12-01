@@ -18,6 +18,27 @@
   likely edge rate, topology, loading, hot-plug behavior, and protection.
 - Shared buses or memories with one explicit owner per state and hardware-safe
   defaults before firmware starts.
+- Fastest edge rate per interface (not only clock frequency), whether drive
+  strength or slew rate is adjustable, and which nets must be terminated.
+- EMC and ESD context: applicable emission and immunity standards, system ESD
+  test level and method (for example IEC 61000-4-2 or ISO 10605), cable types
+  and lengths, enclosure material, and grounding to chassis.
+- Mixed-signal content: converters, references, and sensitive analog inputs
+  that drive the grounding and partitioning decision.
+- Safety context: mains connection, highest voltages, isolation barriers,
+  user-accessible parts, applicable product safety standard, overvoltage
+  category, pollution degree, maximum operating altitude, and whether conformal
+  coating is acceptable.
+- Current context: highest continuous and peak currents per path, allowed
+  temperature rise, worst-case ambient, and enclosure cooling.
+- Host-device ecosystem rules: an accessory for Apple devices needs the current
+  Accessory Design Guidelines requirement set (`$design-apple-device-accessory`);
+  other ecosystems may have equivalent programs.
+- Third-party integration: when others build the board into their product, plan
+  an integration document with block diagram, connector layout, pin
+  assignments and signal descriptions, mechanical envelope with clearances, and
+  power specifications per connector, as in Apple's LPX-40 logic board
+  developer note (1996).
 
 ## Physical architecture
 

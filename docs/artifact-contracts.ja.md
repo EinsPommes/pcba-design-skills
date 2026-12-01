@@ -17,12 +17,14 @@
 |---|---|---|
 | `program-state.json` | manager | 各ゲート、証拠、ハッシュ、リスク、承認、無効化履歴 |
 | `product-brief.yaml`, `architecture.md` | planner | 動作、状態、I/F、電源、機構、数量、費用、構成 |
+| `accessory-requirements.csv` | Apple accessory | 適用要件ごとのガイドライン版、節、要求レベル、担当段階、検証方法、証拠、状態 |
 | `sourcing-lock.csv` | sourcing | 要求/選定 MPN、販売元、package、pinout、CAD、寿命、在庫、費用、代替承認の証拠 |
 | `circuit-review.md` | circuit | 動作、部品役割、電源、タイミング、指摘、制約 |
 | `schematic-visual-audit.json` | humanizer | アダプター、全ページ/拡大画像、重なり、接続の見え方 |
 | `layout-review.json`, `layout-experiments.jsonl` | layout | 配置、層、接続、実 DRC、電源、画像、DFM、実験採点 |
 | `release-manifest.json` | release | リビジョン、制約、検証、承認、全 SHA-256 |
 | `assembly-placement-review.json` | JLCPCB | CPL hash、校正、全行比較、目視結果、ユーザー承認 |
+| `bringup-record.json` | bring-up | リリースマニフェスト hash、基板、高電圧作業の承認、根拠付き制限値の検査、測定項目、上流への変更区分付き指摘 |
 
 ## 接続と物理 pad
 

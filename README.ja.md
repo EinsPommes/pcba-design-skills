@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/github/v/release/Keitark/pcba-design-skills?label=release)](https://github.com/Keitark/pcba-design-skills/releases)
 [![MIT code](https://img.shields.io/badge/code-MIT-55d6be.svg)](LICENSE)
 [![CC BY-SA case study](https://img.shields.io/badge/case%20study-CC%20BY--SA%204.0-f4b942.svg)](ASSET-LICENSES.md)
-[![8 modular skills](https://img.shields.io/badge/skills-8-39c6f4.svg)](#1-つのスキルでも全体でも利用可能)
+[![10 modular skills](https://img.shields.io/badge/skills-10-39c6f4.svg)](#1-つのスキルでも全体でも利用可能)
 [![Codex + Claude Code](https://img.shields.io/badge/agents-Codex%20%2B%20Claude%20Code-b795ff.svg)](docs/installation.ja.md)
 [![English](https://img.shields.io/badge/docs-English-8b5cf6.svg)](README.md)
 [![日本語](https://img.shields.io/badge/docs-日本語-e85d75.svg)](README.ja.md)
@@ -33,12 +33,14 @@ PCBA Design Skills は、アイデア、回路説明、ネイティブ回路図�
 |---|---|---|
 | [`manage-pcba-program`](.agents/skills/manage-pcba-program/SKILL.md) | 全体調整、ゲート、無効化、承認管理 | `program-state.json` |
 | [`plan-electronic-product`](.agents/skills/plan-electronic-product/SKILL.md) | 製品説明から要件と構成を整理 | `product-brief.yaml`, `architecture.md` |
+| [`design-apple-device-accessory`](.agents/skills/design-apple-device-accessory/SKILL.md) | Apple 製品向けアクセサリの要件を追跡可能に整理 | `accessory-requirements.csv` |
 | [`qualify-pcba-sourcing`](.agents/skills/qualify-pcba-sourcing/SKILL.md) | MPN、パッケージ、在庫、価格、CAD、代替品を確認 | `sourcing-lock.csv` |
 | [`design-and-review-circuit`](.agents/skills/design-and-review-circuit/SKILL.md) | 電源、タイミング、状態、安全性、回路バグを監査 | `circuit-review.md` |
 | [`schematic-humanizer`](.agents/skills/schematic-humanizer/SKILL.md) | 実配線、バス、機能シート、重なり除去、画像監査 | 読みやすい回路図、PDF/PNG、接続比較 |
 | [`pcb-layout-review`](.agents/skills/pcb-layout-review/SKILL.md) | 部品配置、派生基板、配線、基準面、DRC、機構、DFM | `layout-review.json`, 実験台帳 |
 | [`release-pcba-fabrication`](.agents/skills/release-pcba-fabrication/SKILL.md) | 同一リビジョンの Gerber、ドリル、BOM、CPL を作成 | `release-manifest.json` |
 | [`operate-jlcpcb-order`](.agents/skills/operate-jlcpcb-order/SKILL.md) | JLCPCB 見積、部品割当、実装プレビュー、任意の現物ステンシル、費用、承認 | 配置・見積・発注記録 |
+| [`bring-up-and-validate-pcba`](.agents/skills/bring-up-and-validate-pcba/SKILL.md) | 安全な初回通電、実機検証、測定項目の確定、不具合の上流への差し戻し | `bringup-record.json` |
 
 入力別の選び方と単独利用方法は[スキル選択ガイド](docs/choose-a-skill.ja.md)を
 参照してください。
@@ -56,6 +58,7 @@ flowchart LR
     L --> R["製造リリース"]
     R --> J["JLCPCB レビュー"]
     J --> G{"ユーザー承認"}
+    G --> U["立ち上げと実機検証"]
 ```
 
 連携成果物は既定で `.pcba-workflow/` に保存し、状態は `PASS`、`BLOCKED`、
@@ -73,7 +76,7 @@ $skill-installer を使って、Keitark/pcba-design-skills の
 schematic-humanizer としてインストールしてください。
 ```
 
-8 スキル一括、個人用・プロジェクト用、Codex・Claude Code、PowerShell・
+10 スキル一括、個人用・プロジェクト用、Codex・Claude Code、PowerShell・
 macOS/Linux のコマンドは[インストールガイド](docs/installation.ja.md)にあります。
 
 ## 使い始める

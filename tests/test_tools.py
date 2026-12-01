@@ -814,6 +814,176 @@ class ToolTests(unittest.TestCase):
         windows_root = "f:" + chr(92)
         self.assertNotIn(windows_root, published_text)
 
+    def test_si_pi_estimates(self) -> None:
+        script = ROOT / ".agents/skills/pcb-layout-review/scripts/si_pi_estimates.py"
+
+        def estimate(*args: str) -> dict:
+            result = run(script, *args)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            payload = json.loads(result.stdout)
+            self.assertTrue(payload["evidence_class"].startswith("TARGET"))
+            return payload["results"]
+
+        line = estimate("transmission-line", "--rise-time-ps", "1000", "--delay-ps-per-mm", "7", "--length-mm", "100")
+        self.assertAlmostEqual(line["critical_length_mm"], 71.43, places=2)
+        self.assertTrue(line["treat_as_transmission_line"])
+        derived = estimate("transmission-line", "--rise-time-ps", "1000", "--effective-permittivity", "4")
+        self.assertAlmostEqual(derived["delay_ps_per_mm"], 6.6713, places=3)
+        self.assertNotIn("treat_as_transmission_line", derived)
+
+        termination = estimate("termination", "--z0-ohm", "50", "--driver-ohm", "20", "--load-ohm", "50")
+        self.assertEqual(termination["series_termination_ohm"], 30)
+        self.assertEqual(termination["reflection_coefficient_at_load"], 0)
+        self.assertAlmostEqual(termination["reflection_coefficient_at_driver"], -0.4286, places=4)
+
+        decoupling = estimate(
+            "decoupling", "--rail-v", "3.3", "--ripple-fraction", "0.05",
+            "--transient-a", "2", "--regulator-bandwidth-hz", "1e6",
+        )
+        self.assertAlmostEqual(decoupling["target_impedance_ohm"], 0.0825, places=6)
+        self.assertAlmostEqual(decoupling["minimum_board_capacitance_uf"], 1.9292, places=3)
+
+        close = estimate("anti-resonance", "--values-nf", "100", "47", "10", "100")
+        self.assertFalse(close["decade_spacing_ok"])
+        self.assertEqual([(pair["larger_nf"], pair["smaller_nf"]) for pair in close["close_value_pairs"]], [(100, 47), (47, 10)])
+        self.assertTrue(estimate("anti-resonance", "--values-nf", "100", "10", "1", "1")["decade_spacing_ok"])
+
+        width = estimate("trace-width", "--current-a", "1", "--temperature-rise-c", "10", "--copper-um", "35")
+        self.assertAlmostEqual(width["external"]["width_mm"], 0.3004, places=3)
+        self.assertAlmostEqual(width["internal"]["width_mm"], 0.7814, places=3)
+        self.assertEqual(width["external"]["outside_stated_validity"], [])
+        too_hot = estimate("trace-width", "--current-a", "40", "--temperature-rise-c", "120", "--copper-um", "35")
+        self.assertEqual(len(too_hot["external"]["outside_stated_validity"]), 3)
+
+        pullup = estimate("i2c-pullup", "--supply-v", "5.5", "--bus-capacitance-pf", "200", "--mode", "standard")
+        self.assertAlmostEqual(pullup["rp_min_ohm"], 1700, places=0)
+        self.assertAlmostEqual(pullup["rp_max_ohm"], 5901.1, places=0)
+        self.assertTrue(pullup["feasible"])
+        overloaded = estimate("i2c-pullup", "--supply-v", "3.3", "--bus-capacitance-pf", "450", "--mode", "fast")
+        self.assertFalse(overloaded["bus_capacitance_within_mode_limit"])
+        self.assertFalse(overloaded["feasible"])
+
+        crystal = estimate("crystal-load", "--load-capacitance-pf", "15", "--stray-capacitance-pf", "5")
+        self.assertEqual(crystal["each_external_capacitor_pf"], 20)
+        self.assertEqual(run(script, "crystal-load", "--load-capacitance-pf", "5", "--stray-capacitance-pf", "6").returncode, 2)
+
+        self.assertEqual(run(script, "termination", "--z0-ohm", "50", "--driver-ohm", "60").returncode, 2)
+        self.assertEqual(run(script, "termination", "--z0-ohm", "50").returncode, 2)
+        self.assertNotEqual(run(script, "transmission-line", "--rise-time-ps", "-1", "--delay-ps-per-mm", "7").returncode, 0)
+        self.assertNotEqual(run(script, "decoupling", "--rail-v", "3.3", "--ripple-fraction", "1.5", "--transient-a", "1", "--regulator-bandwidth-hz", "1e6").returncode, 0)
+
+    def bringup_record(self, manifest_hash: str) -> dict:
+        return {
+            "schema": "pcba-bringup-record-v1",
+            "release_manifest": {"path": "release-manifest.json", "sha256": manifest_hash},
+            "boards": ["SN-001"],
+            "hazardous_voltage_present": False,
+            "hazardous_voltage_authorization": [],
+            "checks": [{
+                "id": "rail-3v3", "phase": "first_power", "required": True, "status": "PASS",
+                "measurement": {
+                    "value": 3.31, "unit": "V", "limit_min": 3.2, "limit_max": 3.4,
+                    "limit_source": "[SPEC] regulator datasheet", "instrument": "DMM", "conditions": "no load",
+                },
+                "evidence": ["rail-3v3.png"],
+            }],
+            "tbd_measure_items": [{"id": "ripple", "source": "layout-review.json", "closed_by": "rail-3v3"}],
+            "findings": [],
+            "gate": "PASS",
+        }
+
+    def test_bringup_record_validation(self) -> None:
+        script = ROOT / ".agents/skills/bring-up-and-validate-pcba/scripts/validate_bringup_record.py"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest = root / "release-manifest.json"
+            manifest.write_text('{"status":"PASS"}\n', encoding="utf-8")
+            record_path = root / "bringup-record.json"
+
+            def check(record: dict, *flags: str) -> tuple[int, dict]:
+                record_path.write_text(json.dumps(record), encoding="utf-8")
+                result = run(script, record_path, *flags)
+                return result.returncode, json.loads(result.stdout)
+
+            good = self.bringup_record(self.sha256(manifest))
+            code, report = check(good, "--require-pass")
+            self.assertEqual(code, 0, report)
+            self.assertEqual(report["derived_gate"], "PASS")
+
+            wrong_release = self.bringup_record("0" * 64)
+            self.assertEqual(check(wrong_release)[0], 1)
+
+            out_of_limit = self.bringup_record(self.sha256(manifest))
+            out_of_limit["checks"][0]["measurement"]["value"] = 3.6
+            code, report = check(out_of_limit)
+            self.assertEqual(code, 1)
+            self.assertTrue(any("above limit_max" in error for error in report["errors"]))
+
+            failed_without_finding = self.bringup_record(self.sha256(manifest))
+            failed_without_finding["checks"][0]["status"] = "FAIL"
+            failed_without_finding["tbd_measure_items"][0]["closed_by"] = None
+            failed_without_finding["gate"] = "BLOCKED"
+            code, report = check(failed_without_finding)
+            self.assertTrue(any("FAIL needs a finding" in error for error in report["errors"]))
+
+            open_measurement = self.bringup_record(self.sha256(manifest))
+            open_measurement["tbd_measure_items"][0]["closed_by"] = None
+            open_measurement["gate"] = "BLOCKED"
+            self.assertEqual(check(open_measurement)[0], 0)
+            self.assertEqual(check(open_measurement, "--require-pass")[0], 1)
+
+            minor = self.bringup_record(self.sha256(manifest))
+            minor["findings"] = [{
+                "id": "F1", "check_id": "rail-3v3", "severity": "minor", "description": "silkscreen",
+                "implied_change": "placement", "status": "open",
+            }]
+            minor["gate"] = "USER_REVIEW"
+            code, report = check(minor)
+            self.assertEqual((code, report["derived_gate"]), (0, "USER_REVIEW"))
+            minor["gate"] = "PASS"
+            self.assertEqual(check(minor)[0], 1)
+
+            hazardous = self.bringup_record(self.sha256(manifest))
+            hazardous["hazardous_voltage_present"] = True
+            code, report = check(hazardous)
+            self.assertEqual(code, 1)
+            self.assertTrue(any("authorization" in error for error in report["errors"]))
+
+    def test_accessory_requirements_validation(self) -> None:
+        script = ROOT / ".agents/skills/design-apple-device-accessory/scripts/validate_accessory_requirements.py"
+        template = ROOT / ".agents/skills/design-apple-device-accessory/assets/accessory-requirements.csv"
+        header = template.read_text(encoding="utf-8").splitlines()[0]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "requirements.csv"
+
+            def check(*rows: str) -> tuple[int, dict]:
+                path.write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
+                result = run(script, path)
+                return result.returncode, json.loads(result.stdout)
+
+            self.assertEqual(run(script, template).returncode, 0)
+            code, report = check(
+                "R1,R32 Update 1,4.1,shall,No damage,all,mechanical,4.1 plan,photo.png,verified",
+                "R2,R32 Update 1,4.9.1,should,Avoid metals,RF,layout,4.9 review,,open",
+            )
+            self.assertEqual((code, report["derived_gate"]), (0, "PASS"))
+            code, report = check("R1,R32 Update 1,4.1,shall,No damage,all,,,,open")
+            self.assertEqual(code, 1)
+            self.assertTrue(any("owner_stage" in error for error in report["errors"]))
+            code, report = check("R1,R32 Update 1,4.9.1,should,Avoid metals,RF,layout,4.9 review,,deviation_pending")
+            self.assertEqual((code, report["derived_gate"]), (0, "USER_REVIEW"))
+            code, report = check(
+                "R1,R32 Update 1,4.1,shall,No damage,all,mechanical,4.1 plan,photo.png,failed",
+            )
+            self.assertEqual(report["derived_gate"], "BLOCKED")
+            code, report = check(
+                "R1,R32 Update 1,4.1,shall,No damage,all,mechanical,4.1 plan,,open",
+                "R2,R31,4.2,shall,Use test procedures,all,test,4.2,,open",
+            )
+            self.assertTrue(any("mixed guideline releases" in error for error in report["errors"]))
+            code, report = check("R1,R32 Update 1,4.1,shall,No damage,all,mechanical,4.1 plan,,deviation_pending")
+            self.assertTrue(any("cannot take a deviation" in error for error in report["errors"]))
+
     @staticmethod
     def sha256(path: Path) -> str:
         import hashlib

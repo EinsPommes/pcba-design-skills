@@ -3,17 +3,19 @@
 [English](choose-a-skill.md) · [README に戻る](../README.ja.md)
 
 必要な成果物だけなら専門スキルを 1 個導入します。複数段階を連携し、証拠・
-無効化・承認状態を維持する場合は 8 個全部を導入します。
+無効化・承認状態を維持する場合は 10 個全部を導入します。
 
 | 入力・依頼 | 最初に使うスキル | 単独利用できる条件 |
 |---|---|---|
 | アイデア、機能説明、曖昧な要件 | `plan-electronic-product` | 製品ブリーフと構成だけが必要 |
+| iPhone、iPad、Apple Watch、AirPods、Vision Pro、Mac 向けアクセサリ | `design-apple-device-accessory` | 最新の Accessory Design Guidelines と対象機種の寸法図がある |
 | BOM、高価／入手不能部品、パッケージ相談 | `qualify-pcba-sourcing` | 回路要件と数量が分かる |
 | 回路図／ネットリストが正しいか監査 | `design-and-review-circuit` | 製品動作と正確な部品情報がある |
 | ラベル過多、重なり、浮いて見える回路図 | `schematic-humanizer` | 電気変更なしで表示を改善する |
 | PCB 配置、配線、派生コネクタ／筐体、層、open、DRC | `pcb-layout-review` | 回路制約、対象機構、ネイティブ PCB がある |
 | Gerber、ドリル、BOM、CPL を発注用に統一 | `release-pcba-fabrication` | 上流の回路・レイアウトが合格済み |
 | リリース済みデータと JLCPCB 画面 | `operate-jlcpcb-order` | 不変リリースと承認ゲートがある |
+| 届いた基板、初回通電、実機検証 | `bring-up-and-validate-pcba` | リリースマニフェストと設計上の制限値・測定項目がある |
 | 複数段階、説明から発注レビューまで | `manage-pcba-program` と必要な全専門スキル | 必要な専門スキルが導入済み |
 
 ## よく使う組み合わせ
@@ -22,7 +24,8 @@
 - 読みにくく回路バグも心配: humanizer + circuit review（結果は分離）
 - レイアウト前の既存設計: sourcing → circuit → humanizer → layout
 - 発注前の既存 PCB: layout → release → JLCPCB operator
-- 新規製品全体: manager + 7 専門スキル
+- 届いた基板: 同じリリースマニフェストで bring-up と実機検証、指摘は manager で無効化
+- 新規製品全体: manager + 製品に必要な全専門スキル
 
 マネージャーは未導入の専門スキルを代行しません。各専門スキルは単独で使え、
 `.pcba-workflow/` に成果物を書きます。

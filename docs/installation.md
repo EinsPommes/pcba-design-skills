@@ -2,7 +2,7 @@
 
 [日本語](installation.ja.md) · [Back to README](../README.md)
 
-Install one independently useful specialist or all eight skills. Each installed
+Install one independently useful specialist or all ten skills. Each installed
 directory must end with `<skill-name>/SKILL.md`; do not install the repository
 root as one skill.
 
@@ -47,7 +47,7 @@ python "$installer" --repo Keitark/pcba-design-skills --ref v1.0.0 \
 The helper aborts when the destination already exists. Remove or rename an old
 copy explicitly before updating; do not merge two versions.
 
-## Codex: install all eight personally
+## Codex: install all ten personally
 
 The GitHub helper accepts multiple paths:
 
@@ -62,7 +62,9 @@ python $installer --repo Keitark/pcba-design-skills --ref v1.0.0 `
          .agents/skills/schematic-humanizer `
          .agents/skills/pcb-layout-review `
          .agents/skills/release-pcba-fabrication `
-         .agents/skills/operate-jlcpcb-order
+         .agents/skills/operate-jlcpcb-order `
+         .agents/skills/bring-up-and-validate-pcba `
+         .agents/skills/design-apple-device-accessory
 ```
 
 Restart or open a new Codex task after installation. The skills become

@@ -31,12 +31,35 @@
   interface geometry, power, mechanics, and live fabrication capability.
 - Critical signals never cross a plane split or void without a nearby return
   transition. Via counts and layer changes are controlled where meaningful.
+- Via rows in connector fields and bus fan-outs do not merge antipads into a
+  slot across a return path; every layer change of a fast net has a nearby
+  return via.
+- Nets whose half rise time is shorter than their propagation delay are
+  treated as transmission lines and terminated as the circuit review decided.
+- Any analog/digital ground split is a recorded decision with one bridge, no
+  crossing signals, and no overlap of a power plane with an unrelated ground.
+- Crystals, clock drivers, and their loads follow the device layout guidance;
+  clock nets have no unintended branches.
 - Differential pairs use the final stackup-derived geometry, continuous
   reference, defined tolerance, no stubs, and measured mismatch.
 - Parallel buses use topology and skew budgets derived from timing, not visual
   symmetry. Avoid unnecessary meanders.
 - Power widths, pours, neck-downs, vias, voltage drop, thermal rise, and source
   capability support the measured or conservatively allocated current.
+- Decoupling capacitors sit in the supply current path with short, paired
+  via connections; power planes of different domains do not overlap.
+- Entry protection sits at the connector with a low-inductance return path,
+  and transient current does not pass through sensitive reference regions.
+- Ground pours on signal layers are stitched or removed; board-edge stitching,
+  where used, has a justified pitch.
+- Every insulation barrier enforces the circuit-stage clearance and creepage
+  with custom rules on all layers, including pours, slots, and component bodies;
+  any coating the distances rely on is a recorded release requirement.
+- High-current paths record current, sizing method, allowed rise, finished
+  copper thickness, width, and via count.
+- Switching converters keep the input bypass and diode/synchronous-FET loop
+  tight without vias, minimize switch-node copper, and keep feedback away from
+  noise sources.
 - No copper, via, component, or mask feature violates outlines, cutouts,
   fingers, contacts, antennas, mounting, or enclosure keepouts.
 

@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/github/v/release/Keitark/pcba-design-skills?label=release)](https://github.com/Keitark/pcba-design-skills/releases)
 [![MIT code](https://img.shields.io/badge/code-MIT-55d6be.svg)](LICENSE)
 [![CC BY-SA case study](https://img.shields.io/badge/case%20study-CC%20BY--SA%204.0-f4b942.svg)](ASSET-LICENSES.md)
-[![8 modular skills](https://img.shields.io/badge/skills-8-39c6f4.svg)](#choose-one-skill-or-the-whole-team)
+[![10 modular skills](https://img.shields.io/badge/skills-10-39c6f4.svg)](#choose-one-skill-or-the-whole-team)
 [![Codex + Claude Code](https://img.shields.io/badge/agents-Codex%20%2B%20Claude%20Code-b795ff.svg)](docs/installation.md)
 [![English](https://img.shields.io/badge/docs-English-8b5cf6.svg)](README.md)
 [![日本語](https://img.shields.io/badge/docs-日本語-e85d75.svg)](README.ja.md)
@@ -34,12 +34,14 @@ Every stage has explicit evidence and invalidation rules.
 |---|---|---|
 | [`manage-pcba-program`](.agents/skills/manage-pcba-program/SKILL.md) | End-to-end coordination and gate tracking | `program-state.json` |
 | [`plan-electronic-product`](.agents/skills/plan-electronic-product/SKILL.md) | Turning behavior and constraints into engineering inputs | `product-brief.yaml`, `architecture.md` |
+| [`design-apple-device-accessory`](.agents/skills/design-apple-device-accessory/SKILL.md) | Traceable requirements for accessories used with Apple devices | `accessory-requirements.csv` |
 | [`qualify-pcba-sourcing`](.agents/skills/qualify-pcba-sourcing/SKILL.md) | Exact MPN, package, stock, cost, CAD, and substitution review | `sourcing-lock.csv` |
 | [`design-and-review-circuit`](.agents/skills/design-and-review-circuit/SKILL.md) | Circuit correctness, power, timing, states, protection, and constraints | `circuit-review.md` |
 | [`schematic-humanizer`](.agents/skills/schematic-humanizer/SKILL.md) | Visible wiring, buses, functional sheets, overlap removal, and visual QA | readable source, PDF/PNG, connectivity comparison |
 | [`pcb-layout-review`](.agents/skills/pcb-layout-review/SKILL.md) | Placement, derivative variants, routing, references, planes, DRC, mechanics, and DFM | `layout-review.json`, experiment ledger |
 | [`release-pcba-fabrication`](.agents/skills/release-pcba-fabrication/SKILL.md) | Revision-consistent Gerber, drill, BOM, CPL, and release evidence | `release-manifest.json` |
 | [`operate-jlcpcb-order`](.agents/skills/operate-jlcpcb-order/SKILL.md) | JLCPCB quote, matching, CPL preview, optional physical stencil, cost, cart, and approval gates | placement/quote/order records |
+| [`bring-up-and-validate-pcba`](.agents/skills/bring-up-and-validate-pcba/SKILL.md) | Safe first power-up, bench validation, closing measurement items, and routing failures upstream | `bringup-record.json` |
 
 [The selection guide](docs/choose-a-skill.md) includes input-based examples and
 shows which skills can be used without the manager.
@@ -57,6 +59,7 @@ flowchart LR
     L --> R["Fabrication release"]
     R --> J["JLCPCB review"]
     J --> G{"User approvals"}
+    G --> U["Bring-up and validation"]
 ```
 
 All interoperable artifacts default to `.pcba-workflow/` and use `PASS`,

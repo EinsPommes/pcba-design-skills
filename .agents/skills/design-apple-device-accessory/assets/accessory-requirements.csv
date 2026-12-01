@@ -1,0 +1,2 @@
+requirement_id,guideline_release,section,level,summary,applies_because,owner_stage,verification_ref,evidence,status
+REQ-001,R32 Update 1,4.1,shall,Accessory must not scratch or damage the device,all accessories,mechanical,4.1 inspection plan,,open

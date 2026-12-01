@@ -14,6 +14,11 @@
 | `assembly_placement` | Supplier import passes complete machine reconciliation and visual pin/pad/polarity review with explicit user approval. |
 | `order` | Parts, substitutions, options, price, shipping address, and payment are separately reviewed and explicitly approved. |
 
+Bring-up is recorded outside the program state in
+`.pcba-workflow/bringup-record.json` (`pcba-bringup-record-v1`). It is bound to
+the release manifest hash, so any new release requires a new bring-up record.
+Bench findings name the change to apply with `program_state.py invalidate`.
+
 ## Invalidation map
 
 - `netlist` or `circuit`: circuit through order.

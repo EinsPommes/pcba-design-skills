@@ -20,6 +20,7 @@ them without translation drift.
 | `program-state.json` | manager | Stage status/evidence, artifact paths/hashes, risks, approvals, invalidation log |
 | `product-brief.yaml` | planner | Behavior, states, interfaces, power, mechanics, quantity, cost, unknowns |
 | `architecture.md` | planner | Functional blocks, data/control/power flow, states, ownership |
+| `accessory-requirements.csv` | Apple accessory | Guideline release, section, level, owner stage, verification reference, evidence, status per applicable requirement |
 | `sourcing-lock.csv` | sourcing | Requested and selected exact MPN, supplier/package/pinout/CAD/lifecycle/stock/cost, alternate approval evidence |
 | `circuit-review.md` | circuit reviewer | Operating principle, component roles, power, timing, findings, constraints |
 | `schematic-visual-audit.json` | humanizer | Adapter, rendered pages/crops, overlap and apparent-connectivity results |
@@ -27,6 +28,7 @@ them without translation drift.
 | `layout-experiments.jsonl` | layout reviewer | Measured candidate before/after metrics, score, decision, evidence |
 | `release-manifest.json` | release | Revision, constraints, verification, approvals, every artifact SHA-256 |
 | `assembly-placement-review.json` | order operator | Source CPL hash, import calibration, every-row reconciliation, visual results, user approval |
+| `bringup-record.json` | bring-up | Release manifest hash, boards, hazardous-voltage authorization, checks with sourced limits, closed measurement items, findings with implied changes |
 
 ## Connectivity schema
 

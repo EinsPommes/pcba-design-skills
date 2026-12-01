@@ -16,6 +16,9 @@
 - Dimensions, layer count, thickness, material, finish, copper weight, stackup,
   impedance intent, edge treatment, fingers/contacts, castellations, controlled
   depth, and panel/depanel instructions where applicable.
+- Safety-relevant process requirements: conformal coating, slots that provide
+  creepage, copper weight assumed by current sizing, and any production
+  high-potential test, each traceable to the circuit or layout record.
 - Independent viewer check for missing/duplicate layers, outline gaps, inverted
   mask, clipped copper, text on pads, drill anomalies, and unintended features.
 

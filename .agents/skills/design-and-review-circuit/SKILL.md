@@ -27,7 +27,14 @@ review-only unless the user asks to change the authoritative circuit source.
 
 Read [references/circuit-audit-checklist.md](references/circuit-audit-checklist.md)
 and produce `.pcba-workflow/circuit-review.md` from
-[assets/circuit-review.md](assets/circuit-review.md).
+[assets/circuit-review.md](assets/circuit-review.md). For decoupling, filters,
+termination, ESD co-design, oscillators, and unused pins, apply
+[references/emc-esd-power-guidance.md](references/emc-esd-power-guidance.md)
+and [references/interface-circuit-notes.md](references/interface-circuit-notes.md)
+below the exact datasheet. For mains, hazardous voltages, isolation barriers,
+or user-accessible parts, determine clearance and creepage with
+[references/insulation-coordination.md](references/insulation-coordination.md);
+an unknown standard, insulation grade, or input parameter is `BLOCKED`.
 
 - Explain operating principle and data/power/control flow in plain language.
 - Build a component-by-component function table, power tree, voltage-domain

@@ -2,7 +2,7 @@
 
 [English](installation.md) · [README に戻る](../README.ja.md)
 
-必要な 1 スキルだけ、または 8 スキル全部を導入できます。最終パスが必ず
+必要な 1 スキルだけ、または 10 スキル全部を導入できます。最終パスが必ず
 `<skill-name>/SKILL.md` になるようにしてください。リポジトリ全体を 1 個の
 スキルとして導入しないでください。
 
@@ -45,7 +45,7 @@ python "$installer" --repo Keitark/pcba-design-skills --ref v1.0.0 \
 既存の導入先がある場合、インストーラーは停止します。更新時は古いディレクトリを
 明示的に退避または削除し、複数バージョンを混ぜないでください。
 
-## Codex: 8 スキルを個人用に一括導入
+## Codex: 10 スキルを個人用に一括導入
 
 ```powershell
 $codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
@@ -58,7 +58,9 @@ python $installer --repo Keitark/pcba-design-skills --ref v1.0.0 `
          .agents/skills/schematic-humanizer `
          .agents/skills/pcb-layout-review `
          .agents/skills/release-pcba-fabrication `
-         .agents/skills/operate-jlcpcb-order
+         .agents/skills/operate-jlcpcb-order `
+         .agents/skills/bring-up-and-validate-pcba `
+         .agents/skills/design-apple-device-accessory
 ```
 
 導入後は新しい Codex タスクを開いてください。次のターンから利用できます。

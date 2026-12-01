@@ -23,6 +23,8 @@ SKILLS = {
     "pcb-layout-review",
     "release-pcba-fabrication",
     "operate-jlcpcb-order",
+    "bring-up-and-validate-pcba",
+    "design-apple-device-accessory",
 }
 REQUIRED = (
     ROOT / "README.md", ROOT / "README.ja.md",
