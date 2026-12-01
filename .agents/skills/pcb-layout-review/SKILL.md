@@ -30,6 +30,24 @@ target-impedance, anti-resonance, trace-width, I2C pull-up, and crystal-load
 numbers; record them as `[TARGET]`, never as proof. A hazardous-voltage barrier
 without circuit-stage `[SPEC]` clearance and creepage values is `BLOCKED`.
 
+## Engineering rules
+
+- Never invent trace widths, clearances, via sizes, impedance geometry,
+  creepage distances, thermal limits, or current ratings. Every number traces to
+  a datasheet, standard, calculation, fabricator capability, or measurement.
+- Generic spacing rules ("3W", "5W", a fixed pair gap) are vendor rules of
+  thumb at most; derive spacing from the interface specification, the
+  fabricator stackup, and the crosstalk budget.
+- Length matching and tight pair coupling are not automatically required;
+  follow the interface specification and the device vendor.
+- Do not split ground planes reflexively; a split is a recorded decision with a
+  managed crossing and return path.
+- A width/gap setting in the EDA tool is not controlled impedance without a
+  defined stackup confirmed by the fabricator or a field solver.
+- Use the exact part's datasheet layout section over generic application notes.
+- In every finding, distinguish requirement, recommendation, rule of thumb, and
+  assumption, and state reason, conditions, trade-off, and verification.
+
 ## Establish truth
 
 1. Read repository rules, native board/project sources, product brief,
